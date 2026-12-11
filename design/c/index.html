@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f7f7f5">
+<title>見本C 人物名鑑｜テイワット全史</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1c1d21;--sub:#6b6f78;--line:#e6e6e2;--acc:#3c5bd6}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.demo{font-size:12px;background:#1c1d21;color:#ddd;padding:calc(env(safe-area-inset-top) + 6px) 14px 6px;display:flex;justify-content:space-between}.demo a{color:#9fb3ff}
+main{max-width:720px;margin:0 auto;padding:0 0 calc(env(safe-area-inset-bottom) + 90px)}
+.hd{padding:20px 16px 4px}.hd small{font-size:12px;color:var(--sub)}.hd h1{margin:2px 0 12px;font-size:28px;font-weight:800;letter-spacing:.02em}
+.search{display:flex;align-items:center;gap:8px;background:#ececea;border-radius:12px;padding:10px 12px;color:var(--sub);font-size:15px}
+.search input{border:0;background:transparent;font:inherit;flex:1;outline:none;color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:3}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:0;background:#ececea;color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600}
+.chips button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.chips button.on{background:var(--ink);color:#fff}
+h2{font-size:17px;font-weight:800;margin:18px 16px 10px;display:flex;justify-content:space-between;align-items:baseline}h2 small{font-size:12px;color:var(--sub);font-weight:500}
+.feat{display:flex;gap:12px;overflow-x:auto;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}.feat::-webkit-scrollbar{display:none}
+.fc{flex:none;width:250px;height:300px;border-radius:20px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;scroll-snap-align:start;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--nc),#16171c 95%)}
+.fc .mono{position:absolute;right:-10px;top:-24px;font-size:170px;font-weight:900;opacity:.16;line-height:1}
+.fc small{font-size:11px;opacity:.85;letter-spacing:.1em}.fc b{font-size:24px;margin:2px 0 6px}.fc p{margin:0;font-size:12.5px;line-height:1.6;opacity:.9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc .k{display:flex;gap:6px;margin-top:10px}.fc .k span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 9px;font-size:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.pc{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;background:linear-gradient(140deg,var(--nc),color-mix(in srgb,var(--nc) 55%,#000))}
+.pc b{font-size:15px;line-height:1.3}.pc .al{font-size:11px;color:var(--sub);margin-top:-4px}
+.pc p{margin:0;font-size:12px;color:var(--sub);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .ft{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+.tag{display:inline-flex;align-items:center;gap:4px}.tag i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.empty{padding:20px 16px;color:var(--sub)}
+/* 人物 */
+.hero{padding:22px 16px 18px;background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 22%,#fff),var(--bg));}
+.hero .av{width:84px;height:84px;border-radius:26px;font-size:38px}
+.hero h1{font-size:30px;margin:12px 0 2px;font-weight:800}.hero .al{font-size:13px;color:var(--sub)}
+.hero p{font-size:15px;line-height:1.8;margin:12px 0 0}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.pills span{background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.rels{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.rc{flex:none;width:118px;background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rc .av{width:52px;height:52px;border-radius:16px;font-size:22px}.rc small{font-size:10.5px;color:var(--acc);font-weight:700}.rc b{font-size:13px;line-height:1.3}
+.facts{margin:0 16px;background:#fff;border-radius:16px;overflow:hidden}
+.fact{padding:13px 14px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 10px}.fact:first-child{border-top:0}
+.fact .cd{width:10px;height:10px;border-radius:50%;margin-top:7px}
+.fact .t{font-size:14.5px;line-height:1.7}
+.fact .m{grid-column:2;font-size:11px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap}
+.fact .q{grid-column:2;display:none;font-size:12.5px;background:#f3f3f0;border-radius:10px;padding:8px 10px;line-height:1.7}
+.fact.open .q{display:block}
+.era{font-size:11px;font-weight:700;color:var(--sub);margin:16px 16px 6px;letter-spacing:.08em}
+nav.bar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);background:rgba(28,29,33,.92);backdrop-filter:blur(12px);border-radius:20px;display:flex;z-index:9}
+nav.bar a{flex:1;text-align:center;padding:10px 0;font-size:11px;color:#9a9ca3;font-weight:600}nav.bar a b{display:block;font-size:17px}
+nav.bar a.on{color:#fff}
+</style></head><body>
+<div class="demo"><span>デザイン見本 C「人物名鑑」・実データ</span><a href="../">3案の比較へ ›</a></div>
+<main id="m"></main>
+<nav class="bar"><a href="#/" id="t0"><b>☺</b>人物</a><a href="#/g" id="t1"><b>◇</b>組織・国</a><a href="../a/#/chronicle"><b>⌇</b>年表</a><a href="../b/#/"><b>◎</b>地図</a></nav>
+<script src="../data.js"></script><script src="../common.js"></script>
+<script>
+const {T,NAT,CERT,TYPE,esc,E,Cl,sentence,rels,natColor,route}=M;
+const all=(tys)=>Object.values(T.ents).filter(e=>tys.includes(e.ty));
+const ini=(n)=>n.replace(/^[「『（]/,'')[0];
+const FEAT=['morax','raiden-ei','dainsleif','barbatos','focalors','khaenriah'].filter(E);
+function card(e){return `<a class="pc" href="#/p/${e.id}" style="--nc:${natColor(e.nat)}" data-nat="${e.nat||''}" data-q="${esc((e.n+e.al.join('')))}"><div class="av">${esc(ini(e.n))}</div><b>${esc(e.n)}</b>${e.al[0]?`<div class="al">${esc(e.al[0])}</div>`:''}<p>${esc(e.sm)}</p><div class="ft"><span class="tag"><i style="background:${natColor(e.nat)}"></i>${e.nat?esc(NAT[e.nat]?.[0]||E(e.nat).n):'不明'}</span><span>記述 ${e.c.length}</span></div></a>`}
+function list(tys,title,sub){
+  const items=all(tys).sort((a,b)=>b.c.length+b.in.length-a.c.length-a.in.length);
+  const nats=[...new Set(items.map(e=>e.nat).filter(Boolean))];
+  const feat=tys.includes('person')?Object.values(T.ents).filter(e=>e.ty==='person').sort((a,b)=>b.c.length-a.c.length).slice(0,6):[];
+  return `<div class="hd"><small>${sub}</small><h1>${title}</h1><label class="search">⌕<input id="q" placeholder="名前・別名で探す"></label></div>
+  <div class="chips">${['',...nats].map(n=>`<button data-n="${n}" class="${n?'':'on'}">${n?`<i style="background:${natColor(n)}"></i>${esc(NAT[n]?.[0]||E(n).n)}`:'すべて'}</button>`).join('')}</div>
+  ${feat.length?`<h2>記述の多い人物<small>横にスクロール</small></h2><div class="feat">${feat.map(e=>`<a class="fc" href="#/p/${e.id}" style="--nc:${natColor(e.nat)}"><span class="mono">${esc(ini(e.n))}</span><small>${e.nat?esc(NAT[e.nat]?.[0]||''):''}</small><b>${esc(e.n)}</b><p>${esc(e.sm)}</p><div class="k"><span>記述 ${e.c.length}</span><span>つながり ${rels(e.id).length}</span></div></a>`).join('')}</div>`:''}
+  <h2>${tys.includes('person')?'全員':'一覧'}<small id="cnt">${items.length} 件</small></h2><div class="grid" id="g">${items.map(card).join('')}</div>
+  <p class="empty" style="font-size:11px">色は「関わる国」。関係の記述があればそれを使い、なければ記述に最も多く名前が出る国で仮に色分けしています（見本用）。</p>`;
+}
+function person(id){
+  const e=E(id);if(!e)return '';const c=natColor(e.nat);const rs=rels(id);
+  const cs=e.c.map(Cl).filter(x=>x.k!=='relation');
+  const eraIdx=Object.fromEntries(T.eras.map((x,i)=>[x.id,i]));
+  const g={};for(const x of cs){const k=x.w?.e||'z';(g[k]=g[k]||[]).push(x);}
+  const ks=Object.keys(g).sort((a,b)=>(eraIdx[a]??9)-(eraIdx[b]??9));
+  return `<div class="hero" style="--nc:${c}"><a href="javascript:history.back()" style="font-size:14px;color:var(--acc);font-weight:600">‹ 戻る</a><div style="margin-top:14px" class="av">${esc(ini(e.n))}</div><h1>${esc(e.n)}</h1>${e.al.length?`<div class="al">${e.al.map(esc).join(' ・ ')}</div>`:''}
+  <div class="pills"><span>${TYPE[e.ty]}</span>${e.nat?`<span style="color:${c}">● ${esc(NAT[e.nat]?.[0]||E(e.nat).n)}</span>`:''}<span>記述 ${e.c.length}</span></div><p>${esc(e.sm)}</p></div>
+  ${rs.length?`<h2>つながり<small>${rs.length} 件</small></h2><div class="rels">${rs.map(r=>{const o=E(r.to);return `<a class="rc" href="#/p/${r.to}" style="--nc:${natColor(o.nat)}"><div class="av">${esc(ini(o.n))}</div><small>${esc(r.label)}</small><b>${esc(o.n)}</b></a>`}).join('')}</div>`:'<h2>つながり</h2><p class="empty">関係の記述はまだありません。</p>'}
+  <h2>分かっていること<small>タップで根拠</small></h2>
+  ${ks.map(k=>`<div class="era">${k==='z'?'時代の決まらない記述':esc(T.eras[eraIdx[k]].n)}</div><div class="facts">${g[k].map(x=>`<div class="fact" onclick="this.classList.toggle('open')"><span class="cd" style="background:${CERT[x.ce][0]}"></span><span class="t">${esc(sentence(x))}</span><span class="m"><span style="color:${CERT[x.ce][0]};font-weight:700">${x.ce}</span>${x.v?'<span>Ver.'+x.v+'</span>':''}<span>${esc(x.src)}</span></span><span class="q">${x.q?'「'+esc(x.q)+'」':'（引用なし）'}${x.vo?'<br><span style="color:var(--sub)">'+esc(x.vo)+'</span>':''}</span></div>`).join('')}</div>`).join('')}`;
+}
+route(p=>{const m=document.getElementById('m');t0.classList.toggle('on',!p[0]||p[0]==='p');t1.classList.toggle('on',p[0]==='g');
+  if(p[0]==='p')m.innerHTML=person(p[1]);
+  else if(p[0]==='g')m.innerHTML=list(['group','polity','species','event','place','concept','object'],'組織・国・出来事','人物以外の項目');
+  else m.innerHTML=list(['person'],'人物名鑑',`${T.n.e} 項目のうち人物 ${all(['person']).length} 名`);
+  const q=m.querySelector('#q');if(!q)return;let nat='';
+  const f=()=>{let n=0;m.querySelectorAll('#g .pc').forEach(d=>{const ok=(!nat||d.dataset.nat===nat)&&(!q.value||d.dataset.q.includes(q.value));d.style.display=ok?'':'none';n+=ok});cnt.textContent=n+' 件'};
+  q.oninput=f;m.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{nat=b.dataset.n;m.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));f()});
+});
+</script></body></html>

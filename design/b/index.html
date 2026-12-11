@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0e1726">
+<title>見本B 地図帳と図鑑｜テイワット全史</title>
+<style>
+:root{--bg:#0e1726;--bg2:#15213a;--card:#1b2944;--ink:#e9e4d6;--sub:#9aa5b8;--line:#2a3a5a;--gold:#d8b46a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.demo{font-size:12px;background:#000;color:#cfc7b4;padding:calc(env(safe-area-inset-top) + 6px) 14px 6px;display:flex;justify-content:space-between}.demo a{color:var(--gold)}
+main{max-width:680px;margin:0 auto;padding:0 0 calc(env(safe-area-inset-bottom) + 90px)}
+.top{padding:22px 18px 6px;display:flex;align-items:flex-end;justify-content:space-between}
+.top h1{margin:0;font-size:24px;letter-spacing:.12em;font-weight:600}
+.top .k{font-size:10px;letter-spacing:.4em;color:var(--gold)}
+.top .n{font-size:11px;color:var(--sub);text-align:right;line-height:1.5}
+.mapbox{position:relative;margin:8px 0 0;background:radial-gradient(ellipse at 50% 40%,#1c2c4c 0%,#0e1726 70%)}
+svg{display:block;width:100%;height:auto}
+.rg circle.glow{opacity:.28}
+.rg text{font-size:27px;fill:#f4ecd8;font-weight:600;letter-spacing:2px}
+.rg text.c{font-size:20px;fill:#c9d2e3;font-weight:400}
+.rg{cursor:pointer}
+.hint{font-size:11px;color:var(--sub);text-align:center;margin:4px 18px 0}
+.under{margin:14px 18px 0;padding:12px 14px;border:1px dashed #44557a;border-radius:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.under .lb{font-size:11px;color:var(--sub);width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);font-size:13px;border:1px solid var(--line)}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+h2.sec{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:600;margin:28px 18px 10px}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 18px}
+.types a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 4px;text-align:center}
+.types b{display:block;font-size:22px;color:var(--gold);font-weight:500}.types span{font-size:11px;color:var(--sub)}
+/* 地域 */
+.plate{padding:26px 18px 22px;position:relative;overflow:hidden}
+.plate:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--nc);opacity:.25;filter:blur(10px)}
+.plate .k{font-size:10px;letter-spacing:.4em;color:var(--gold)}
+.plate h1{font-size:34px;margin:6px 0 4px;letter-spacing:.08em}
+.plate p{color:#cdd3df;font-size:14px;line-height:1.8;margin:8px 0 0;position:relative}
+.tabs{display:flex;gap:6px;padding:0 18px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding-top:10px;padding-bottom:10px;z-index:3}
+.tabs button{flex:none;border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:#1a1408;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 18px}
+.dex{background:linear-gradient(160deg,var(--card),#14203a);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:150px;position:relative}
+.dex .no{font-size:10px;color:var(--sub);letter-spacing:.1em}
+.dex .em{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:1.5px solid var(--nc);color:var(--nc);background:rgba(255,255,255,.03)}
+.dex b{font-size:15px;line-height:1.35}
+.dex span{font-size:11.5px;color:var(--sub);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dex .cnt{position:absolute;right:12px;top:12px;font-size:11px;color:var(--gold)}
+/* 項目 */
+.entry .em{width:64px;height:64px;font-size:28px;border-width:2px}
+.dl{margin:16px 18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dl div{display:grid;grid-template-columns:96px 1fr;font-size:13px;border-top:1px solid var(--line)}.dl div:first-child{border-top:0}
+.dl dt,.dl dd{margin:0;padding:10px 12px}.dl dt{color:var(--sub);background:var(--bg2)}
+.rec{margin:10px 18px;background:var(--card);border-radius:12px;border-left:4px solid var(--cc);overflow:hidden}
+.rec summary{list-style:none;padding:12px 14px;font-size:14.5px;line-height:1.7;cursor:pointer}
+.rec summary::-webkit-details-marker{display:none}
+.rec .m{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--sub);margin-top:6px}
+.rec .ce{color:var(--cc);font-weight:600}
+.rec .q{padding:10px 14px 12px;background:var(--bg2);font-size:13px;line-height:1.8}
+.rec .q .s{color:var(--sub);font-size:11px;margin-top:4px}
+.links{display:flex;gap:8px;overflow-x:auto;padding:0 18px 4px}
+.links a{flex:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:120px}
+.links a small{display:block;font-size:10px;color:var(--gold)}.links a b{font-size:14px}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(14,23,38,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:9}
+nav.bar a{flex:1;text-align:center;padding:9px 0 8px;font-size:10.5px;color:var(--sub)}nav.bar a b{display:block;font-size:18px;font-weight:400}
+nav.bar a.on{color:var(--gold)}
+</style></head><body>
+<div class="demo"><span>デザイン見本 B「地図帳と図鑑」・実データ</span><a href="../">3案の比較へ ›</a></div>
+<main id="m"></main>
+<nav class="bar"><a href="#/" id="t0"><b>◎</b>地図</a><a href="#/r/liyue" id="t1"><b>▦</b>図鑑</a><a href="#/e/morax" id="t2"><b>◈</b>項目</a><a href="../a/#/chronicle" id="t3"><b>⌇</b>年表</a></nav>
+<script src="../data.js"></script><script src="../common.js"></script>
+<script>
+const {T,NAT,CERT,TYPE,esc,E,Cl,sentence,rels,natColor,route}=M;
+const ICON={person:'人',event:'事',polity:'国',group:'衆',place:'地',concept:'理',object:'物',species:'種'};
+const ALL=Object.values(T.ents).sort((a,b)=>(a.ty<b.ty?-1:a.ty>b.ty?1:a.id<b.id?-1:1));
+const NO=Object.fromEntries(ALL.map((e,i)=>[e.id,String(i+1).padStart(3,'0')]));
+const inNat=(n)=>ALL.filter(e=>e.nat===n&&e.id!==n);
+function dexCard(e){const c=natColor(e.nat);return `<a class="dex" href="#/e/${e.id}" style="--nc:${c}"><span class="no">No.${NO[e.id]}・${TYPE[e.ty]}</span><span class="cnt">${e.c.length}</span><span class="em serif">${ICON[e.ty]||'・'}</span><b>${esc(e.n)}</b><span>${esc(e.sm)}</span></a>`}
+function home(){
+  const mp=T.map;const x0=195,y0=10,w=840,h=690;
+  const rg=mp.regions.map(r=>{const c=natColor(r.id);const n=inNat(r.id).length;return `<g class="rg" onclick="location.hash='#/r/${r.id}'">
+    <defs><radialGradient id="g-${r.id}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity=".15"/></radialGradient></defs>
+    <circle class="glow" cx="${r.x}" cy="${r.y}" r="${r.r*1.25}" fill="${c}"/><circle cx="${r.x}" cy="${r.y}" r="${r.r}" fill="url(#g-${r.id})" stroke="${c}" stroke-width="2"/>
+    <text x="${r.x}" y="${r.y+4}" text-anchor="middle" class="serif">${esc(r.label)}</text><text class="c" x="${r.x}" y="${r.y+34}" text-anchor="middle">${n} 項目</text></g>`}).join('');
+  const stars=Array.from({length:60},(_,i)=>`<circle cx="${x0+((i*137)%w)}" cy="${y0+((i*71)%h)}" r="${(i%3)*0.7+0.6}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`).join('');
+  const off=['khaenriah','remuria','nod-krai'].filter(E);
+  const cnt={};for(const e of ALL)cnt[e.ty]=(cnt[e.ty]||0)+1;
+  return `<div class="top"><div><div class="k">ATLAS OF TEYVAT</div><h1 class="serif">テイワット図鑑</h1></div><div class="n">項目 ${T.n.e}<br>記述 ${T.n.c}</div></div>
+  <div class="mapbox"><svg viewBox="${x0} ${y0} ${w} ${h}">${stars}
+  <path d="M330 190 C 450 260, 560 300, 700 420 M700 170 L700 420 M700 420 L905 480 M430 380 L700 420 M430 380 L430 590" stroke="#d8b46a" stroke-opacity=".25" stroke-width="3" stroke-dasharray="6 10" fill="none"/>${rg}</svg></div>
+  <p class="hint">国をタップすると、その国の項目が図鑑で開きます。位置関係を示す模式図です。</p>
+  <div class="under"><span class="lb">地図に描けない地（地下・海の底・位置不明）</span>${off.map(id=>`<a class="chip" href="#/r/${id}"><i style="background:${natColor(id)}"></i>${esc(E(id).n)}　${inNat(id).length}</a>`).join('')}</div>
+  <h2 class="sec">分類から引く</h2><div class="types">${Object.entries(cnt).map(([k,v])=>`<a href="#/t/${k}"><b>${v}</b><span>${TYPE[k]}</span></a>`).join('')}</div>`;
+}
+let cur='all';
+function region(id,ty){
+  const e=E(id);const c=natColor(id);
+  const items=id==='_t'?ALL.filter(x=>x.ty===ty):inNat(id);
+  const by={};for(const x of items)(by[x.ty]=by[x.ty]||[]).push(x);
+  const tabs=[['all','すべて',items.length],...Object.entries(by).map(([k,v])=>[k,TYPE[k],v.length])];
+  const head=id==='_t'?`<div class="plate" style="--nc:#d8b46a"><div class="k">INDEX</div><h1 class="serif">${TYPE[ty]}</h1><p>${items.length} 項目</p></div>`
+   :`<div class="plate" style="--nc:${c}"><div class="k">REGION</div><h1 class="serif">${esc(e.n)}</h1><p>${esc(e.sm)}</p><p style="font-size:12px;color:var(--sub)">この国に関わる項目 ${items.length}・<a href="#/e/${id}" style="color:var(--gold)">国の項目を開く ›</a></p></div>`;
+  return head+`<div class="tabs">${tabs.map(([k,l,n])=>`<button data-k="${k}" class="${k==='all'?'on':''}">${l} ${n}</button>`).join('')}</div><div class="grid" id="g">${items.map(dexCard).join('')}</div>`;
+}
+function entry(id){
+  const e=E(id);if(!e)return '';const c=natColor(e.nat);
+  const cs=e.c.map(Cl);const eras=[...new Set(cs.map(x=>x.w?.e).filter(Boolean))].map(x=>T.eras.find(r=>r.id===x)?.n.replace(/（.*）/,''));
+  const vs=cs.map(x=>x.v).filter(Boolean).sort((a,b)=>parseFloat(a)-parseFloat(b));
+  const rs=rels(id);
+  return `<div class="plate entry" style="--nc:${c}"><div class="k">No.${NO[id]}　${TYPE[e.ty]}</div>
+  <div style="display:flex;gap:14px;align-items:center;margin-top:10px"><span class="dex em serif" style="--nc:${c};display:grid;place-items:center;border-radius:50%;min-height:0;padding:0;width:64px;height:64px;font-size:28px;border:2px solid ${c};color:${c};background:none">${ICON[e.ty]}</span><div><h1 class="serif" style="margin:0">${esc(e.n)}</h1>${e.al.length?`<div style="font-size:12px;color:var(--sub)">${e.al.map(esc).join('・')}</div>`:''}</div></div>
+  <p>${esc(e.sm)}</p></div>
+  <dl class="dl"><div><dt>分類</dt><dd>${TYPE[e.ty]}</dd></div><div><dt>関わる国</dt><dd>${e.nat?`<span style="color:${c}">●</span> ${esc(E(e.nat)?.n||'')}${e.natBy==='text'?' <span style="color:var(--sub);font-size:11px">（記述に多く出る国）</span>':''}`:'不明'}</dd></div><div><dt>時代</dt><dd>${eras.join('・')||'不明'}</dd></div><div><dt>初出 Ver.</dt><dd>${vs[0]||'不明'}</dd></div><div><dt>記述</dt><dd>${cs.length} 件</dd></div></dl>
+  ${rs.length?`<h2 class="sec">つながる項目</h2><div class="links">${rs.map(r=>`<a href="#/e/${r.to}"><small>${esc(r.label)}</small><b>${esc(E(r.to).n)}</b></a>`).join('')}</div>`:''}
+  <h2 class="sec">記録</h2>${cs.filter(x=>x.k!=='relation').map(x=>`<details class="rec" style="--cc:${CERT[x.ce][0]}"><summary>${esc(sentence(x))}<div class="m"><span class="ce">● ${x.ce}</span>${x.v?'<span>Ver.'+x.v+'</span>':''}<span>▾ 根拠</span></div></summary><div class="q">${x.q?'「'+esc(x.q)+'」':'（引用なし）'}<div class="s">${esc(x.src)}${x.vo?'・'+esc(x.vo):''}</div></div></details>`).join('')}`;
+}
+route(p=>{const m=document.getElementById('m');['t0','t1','t2'].forEach(x=>document.getElementById(x).classList.remove('on'));
+  if(p[0]==='r'){m.innerHTML=region(p[1]);t1.classList.add('on');}
+  else if(p[0]==='t'){m.innerHTML=region('_t',p[1]);t1.classList.add('on');}
+  else if(p[0]==='e'){m.innerHTML=entry(p[1]);t2.classList.add('on');}
+  else{m.innerHTML=home();t0.classList.add('on');}
+  m.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{m.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));const k=b.dataset.k;
+    m.querySelectorAll('#g .dex').forEach(d=>{const id=d.getAttribute('href').slice(4);d.style.display=k==='all'||E(id).ty===k?'':'none'});});
+});
+</script></body></html>

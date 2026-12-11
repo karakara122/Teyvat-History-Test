@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f4efe4">
+<title>見本A 年代記｜テイワット全史</title>
+<style>
+:root{--bg:#f4efe4;--paper:#fbf8f1;--ink:#1f1c18;--sub:#6d655a;--line:#d9cfbd;--acc:#9e3b26;--gold:#b08a3e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.sans{font-family:-apple-system,"Hiragino Sans",system-ui,sans-serif}
+.demo{font:12px/1.4 -apple-system,system-ui,sans-serif;background:var(--ink);color:#e9e1cf;padding:calc(env(safe-area-inset-top) + 6px) 14px 6px;display:flex;justify-content:space-between}
+.demo a{color:#f0c98a}
+header{position:sticky;top:0;z-index:5;background:rgba(244,239,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:12px}
+header .logo{font-weight:700;letter-spacing:.25em;font-size:15px}
+header nav{margin-left:auto;display:flex;gap:16px;font:13px -apple-system,system-ui,sans-serif;color:var(--sub)}
+header nav a.on{color:var(--acc);font-weight:600}
+main{max-width:640px;margin:0 auto;padding:0 22px 80px}
+/* 表紙 */
+.cover{padding:56px 0 28px;text-align:center;border-bottom:1px solid var(--line)}
+.cover .k{font:12px -apple-system,system-ui,sans-serif;letter-spacing:.4em;color:var(--gold)}
+.cover h1{font-size:38px;letter-spacing:.18em;margin:14px 0 8px;font-weight:600;padding-left:.3em}
+.cover p{color:var(--sub);font-size:15px;line-height:1.9;margin:0}
+.rule{display:flex;align-items:center;gap:10px;color:var(--gold);margin:26px auto 0;width:160px}.rule:before,.rule:after{content:"";flex:1;height:1px;background:var(--gold)}
+.toc h2{font-size:13px;font-family:-apple-system,system-ui,sans-serif;letter-spacing:.3em;color:var(--sub);font-weight:500;margin:36px 0 8px}
+.chap{display:grid;grid-template-columns:64px 1fr auto;gap:0 14px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.chap .no{font-size:13px;color:var(--acc);letter-spacing:.1em}
+.chap b{font-size:20px;font-weight:600}
+.chap span.c{font:12px -apple-system,system-ui,sans-serif;color:var(--sub)}
+.chap p{grid-column:2/4;margin:6px 0 0;color:var(--sub);font-size:14px;line-height:1.8}
+.quote{margin:40px 0 0;padding:26px 24px;background:var(--paper);border:1px solid var(--line);position:relative}
+.quote .lb{font:11px -apple-system,system-ui,sans-serif;letter-spacing:.3em;color:var(--gold)}
+.quote blockquote{margin:10px 0;font-size:18px;line-height:1.9}
+.quote .by{font-size:13px;color:var(--sub);text-align:right}
+.stat{display:flex;justify-content:center;gap:28px;margin:36px 0 0;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:500}.stat span{font:11px -apple-system,system-ui,sans-serif;color:var(--sub);letter-spacing:.2em}
+/* 年代記 */
+.eraHead{position:sticky;top:45px;z-index:4;background:var(--bg);padding:26px 0 10px;border-bottom:2px solid var(--ink);margin-top:20px}
+.eraHead .no{font:11px -apple-system,system-ui,sans-serif;letter-spacing:.35em;color:var(--acc)}
+.eraHead h2{margin:4px 0 0;font-size:24px;font-weight:600}
+.eraDesc{color:var(--sub);font-size:14px;line-height:1.9;margin:12px 0 4px}
+.ev{display:grid;grid-template-columns:74px 1fr;gap:0 16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.ev .yr{text-align:right;padding-top:4px}
+.ev .yr b{display:block;font-size:26px;font-weight:400;line-height:1;color:var(--acc)}
+.ev .yr span{font:11px -apple-system,system-ui,sans-serif;color:var(--sub)}
+.ev .yr .est{display:inline-block;margin-top:6px;border:1px dashed var(--gold);color:var(--gold);padding:0 4px;border-radius:2px}
+.ev h3{margin:0 0 6px;font-size:20px;font-weight:600;line-height:1.5}
+.ev .meta{font:12px -apple-system,system-ui,sans-serif;color:var(--sub);display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.ev p{margin:0;font-size:15.5px;line-height:2}
+.ev .more{display:inline-block;margin-top:10px;font:13px -apple-system,system-ui,sans-serif;color:var(--acc)}
+/* 記事 */
+.art{padding:34px 0 0}
+.art .kind{font:12px -apple-system,system-ui,sans-serif;letter-spacing:.3em;color:var(--acc)}
+.art h1{font-size:34px;font-weight:600;margin:10px 0 6px;line-height:1.35}
+.art .al{color:var(--sub);font-size:14px}
+.art .lead{font-size:17px;line-height:2.05;margin:22px 0;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.art .lead:first-letter{font-size:2.6em;float:left;line-height:1;margin:.08em .12em 0 0;color:var(--acc)}
+.pos{margin:6px 0 26px}
+.pos .bar{display:flex;height:6px;gap:2px}.pos .bar i{flex:1;background:var(--line)}.pos .bar i.on{background:var(--acc)}
+.pos .lbs{display:flex;font:10px -apple-system,system-ui,sans-serif;color:var(--sub);margin-top:4px}.pos .lbs span{flex:1}
+.sec h2{font-size:14px;font-family:-apple-system,system-ui,sans-serif;letter-spacing:.25em;color:var(--sub);font-weight:500;margin:30px 0 4px}
+.para{font-size:16px;line-height:2.05;margin:12px 0}
+.para sup{font:10px -apple-system,system-ui,sans-serif;color:var(--acc);cursor:pointer;margin-left:2px;padding:0 2px}
+.para .cm{display:inline-block;width:6px;height:6px;border-radius:50%;vertical-align:middle;margin:0 0 3px 4px}
+.fn{display:none;margin:4px 0 14px;padding:10px 14px;background:var(--paper);border-left:2px solid var(--acc);font-size:14px;line-height:1.8}
+.fn.open{display:block}.fn .s{font:12px -apple-system,system-ui,sans-serif;color:var(--sub);margin-top:4px}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rel a{font:13px -apple-system,system-ui,sans-serif;border:1px solid var(--line);background:var(--paper);padding:6px 12px;border-radius:2px}
+.rel a i{font-style:normal;color:var(--sub);margin-right:6px;font-size:11px}
+.legend{font:11px -apple-system,system-ui,sans-serif;color:var(--sub);display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line)}
+</style></head><body>
+<div class="demo"><span>デザイン見本 A「年代記」・実データ</span><a href="../">3案の比較へ ›</a></div>
+<header><a class="logo" href="#/">テイワット全史</a><nav><a href="#/" id="n0">表紙</a><a href="#/chronicle" id="n1">年代記</a><a href="#/e/khaenriah" id="n2">項目</a></nav></header>
+<main id="m"></main>
+<script src="../data.js"></script><script src="../common.js"></script>
+<script>
+const {T,NAT,CERT,TYPE,esc,E,Cl,sentence,rels,natColor,route}=M;
+const ROMAN=['第一部','第二部','第三部','第四部'];
+const evsOf=(era)=>T.tl.filter(t=>era?t.era===era:!t.era);
+const yrTxt=(t)=>t.y==null?['?','年代不明']:!/\d/.test(t.lb)&&/^数/.test(t.lb)?[t.lb.replace(/年前.*/,''),'年前']:[t.y>=1000?(t.y/1000).toFixed(t.y%1000?1:0)+'千':String(t.y),'年前'];
+function cover(){
+  const pool=Object.values(T.cl).filter(c=>c.k==='text'&&c.ce==='公式明記'&&c.q&&c.q.length>14&&c.q.length<60&&/[ぁ-ん]/.test(c.q));
+  const day=Math.floor(Date.now()/864e5);const q=pool[(day*7919)%pool.length];
+  const eras=[...T.eras.map(e=>e.id),null];
+  return `<section class="cover"><div class="k">TEYVAT CHRONICLE</div><h1>テイワット全史</h1><p>ゲーム内のテキストだけを根拠に<br>七国の歴史を、時代順に読む。</p><div class="rule">◆</div></section>
+  <section class="toc"><h2>目次</h2>${T.eras.map((e,i)=>`<a class="chap" href="#/chronicle/${e.id}"><span class="no">${ROMAN[i]||''}</span><b>${esc(e.n.replace(/（.*）/,''))}</b><span class="c">${evsOf(e.id).length} 件</span><p>${esc(e.d)}</p></a>`).join('')}
+  <a class="chap" href="#/chronicle/none"><span class="no">付録</span><b>年代の定まらない出来事</b><span class="c">${evsOf(null).length} 件</span><p>前後関係だけが分かっている出来事。</p></a></section>
+  <section class="quote"><div class="lb">今日の一節</div><blockquote>「${esc(q.q)}」</blockquote><div class="by">— ${esc(q.src)}　<a href="#/e/${q.s}" style="color:var(--acc)">${esc(E(q.s).n)} ›</a></div></section>
+  <div class="stat"><div><b>${T.n.e}</b><span>項目</span></div><div><b>${T.n.c}</b><span>記述</span></div><div><b>${T.n.s}</b><span>資料</span></div></div>`;
+}
+function chronicle(){
+  let h='';const eras=[...T.eras.map((e,i)=>({id:e.id,n:e.n,d:e.d,no:ROMAN[i]})),{id:null,n:'年代の定まらない出来事',d:'前後関係だけが分かっている出来事。',no:'付録'}];
+  for(const er of eras){const evs=evsOf(er.id);
+    h+=`<div class="eraHead" id="${er.id||'none'}"><div class="no">${er.no}</div><h2>${esc(er.n)}</h2></div><p class="eraDesc">${esc(er.d)}</p>`;
+    if(!evs.length)h+=`<p class="eraDesc" style="font-style:italic">この時代の出来事はまだ記録がありません。</p>`;
+    for(const t of evs){const e=E(t.id);const [a,b]=yrTxt(t);const n=e.nat;
+      h+=`<article class="ev"><div class="yr"><b>${a}</b><span>${b}</span>${t.est?'<br><span class="est">推定</span>':''}</div><div>
+      <h3><a href="#/e/${e.id}">${esc(e.n)}</a></h3><div class="meta">${n?`<span><span class="dot" style="background:${natColor(n)}"></span> ${NAT[n]?.[0]||E(n).n}</span>`:'<span>場所不明</span>'}<span>${esc(t.lb)}</span></div>
+      <p>${esc(e.sm)}</p><a class="more" href="#/e/${e.id}">続きを読む（記述 ${e.c.length}）›</a></div></article>`;}
+  }
+  return h;
+}
+function article(id){
+  const e=E(id);if(!e)return '<p>見つかりません</p>';
+  const cs=e.c.map(Cl);const texts=cs.filter(c=>c.k!=='relation');
+  const eraIdx=Object.fromEntries(T.eras.map((x,i)=>[x.id,i]));
+  const used=new Set(texts.map(c=>c.w?.e).filter(Boolean));
+  const groups={};for(const c of texts){const k=c.w?.e||'z';(groups[k]=groups[k]||[]).push(c);}
+  const order=Object.keys(groups).sort((a,b)=>(eraIdx[a]??9)-(eraIdx[b]??9));
+  let fn=0;
+  const body=order.map(k=>`<div class="sec"><h2>${k==='z'?'時代を問わない記述':esc(T.eras[eraIdx[k]].n)}</h2>${groups[k].map(c=>{fn++;return `<p class="para">${esc(sentence(c))}<span class="cm" style="background:${CERT[c.ce][0]}" title="${c.ce}"></span><sup onclick="this.parentNode.nextElementSibling.classList.toggle('open')">[${fn}]</sup></p><div class="fn">${c.q?`「${esc(c.q)}」`:'（引用なし）'}<div class="s">${esc(c.src)}${c.vo?'・'+esc(c.vo):''}${c.v?'・Ver.'+c.v:''}・${c.ce}</div></div>`}).join('')}</div>`).join('');
+  const rs=rels(id);
+  return `<article class="art"><div class="kind">${TYPE[e.ty]||e.ty}${e.nat?'　·　'+(NAT[e.nat]?.[0]||''):''}</div><h1>${esc(e.n)}</h1>${e.al.length?`<div class="al">別名　${e.al.map(esc).join('・')}</div>`:''}
+  <p class="lead">${esc(e.sm||'概要はまだありません。')}</p>
+  <div class="pos"><div class="bar">${T.eras.map(x=>`<i class="${used.has(x.id)?'on':''}"></i>`).join('')}</div><div class="lbs">${T.eras.map(x=>`<span>${esc(x.n.replace(/（.*）/,''))}</span>`).join('')}</div></div>
+  ${body}
+  ${rs.length?`<div class="sec"><h2>つながり</h2><div class="rel">${rs.map(r=>`<a href="#/e/${r.to}"><i>${esc(r.label)}</i>${esc(E(r.to).n)}</a>`).join('')}</div></div>`:''}
+  <div class="legend">${Object.entries(CERT).map(([k,[c]])=>`<span><span class="dot" style="background:${c}"></span> ${k}</span>`).join('')}<span>［番号］をタップで原文引用</span></div></article>`;
+}
+route(p=>{const m=document.getElementById('m');['n0','n1','n2'].forEach(x=>document.getElementById(x).classList.remove('on'));
+  if(p[0]==='chronicle'){m.innerHTML=chronicle();n1.classList.add('on');if(p[1])setTimeout(()=>{const el=document.getElementById(p[1]);if(el)window.scrollTo(0,el.offsetTop-40)},0);}
+  else if(p[0]==='e'){m.innerHTML=article(p[1]);n2.classList.add('on');}
+  else{m.innerHTML=cover();n0.classList.add('on');}});
+</script></body></html>
